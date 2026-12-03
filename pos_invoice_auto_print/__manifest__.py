@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     "name": "POS Invoice Auto Print",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Point of Sale",
     "author": "Fathia BEN MOHAMED",
     "summary": "Configure automatic invoice printing in Point of Sale",

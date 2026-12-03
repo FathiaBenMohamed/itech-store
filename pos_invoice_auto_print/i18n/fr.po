@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 10:52+0000\n"
-"PO-Revision-Date: 2026-11-24 10:52+0000\n"
+"POT-Creation-Date: 2026-12-03 08:33+0000\n"
+"PO-Revision-Date: 2026-12-03 08:33+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -19,6 +19,13 @@ msgstr ""
 #: model:ir.model,name:pos_invoice_auto_print.model_res_config_settings
 msgid "Config Settings"
 msgstr "Paramètres de configuration"
+
+#. module: pos_invoice_auto_print
+#: model:ir.model.fields,field_description:pos_invoice_auto_print.field_pos_config__disable_pos_invoicing
+#: model:ir.model.fields,field_description:pos_invoice_auto_print.field_res_config_settings__pos_disable_pos_invoicing
+#: model_terms:ir.ui.view,arch_db:pos_invoice_auto_print.res_config_settings_view_form
+msgid "Disable POS Invoicing"
+msgstr "Désactiver la facturation depuis le point de vente"
 
 #. module: pos_invoice_auto_print
 #: model:ir.model.fields,field_description:pos_invoice_auto_print.field_pos_config__display_name
@@ -49,3 +56,14 @@ msgstr "Impression automatique de la facture"
 #: model:ir.model,name:pos_invoice_auto_print.model_pos_config
 msgid "Point of Sale Configuration"
 msgstr "Configuration du point de vente"
+
+#. module: pos_invoice_auto_print
+#: model:ir.model.fields,help:pos_invoice_auto_print.field_pos_config__disable_pos_invoicing
+#: model:ir.model.fields,help:pos_invoice_auto_print.field_res_config_settings__pos_disable_pos_invoicing
+msgid "Prevent invoice creation from the POS frontend."
+msgstr "Empêcher la création de factures depuis l’interface du point de vente."
+
+#. module: pos_invoice_auto_print
+#: model_terms:ir.ui.view,arch_db:pos_invoice_auto_print.res_config_settings_view_form
+msgid "Prevent users from creating invoices from the POS frontend."
+msgstr "Empêcher les utilisateurs de créer des factures depuis l’interface du point de vente."

@@ -9,6 +9,10 @@
                 <setting id="invoice_auto_print" help="Enable this option to automatically print the invoice.">
                     <field name="pos_invoice_auto_print"/>
                 </setting>
+                <setting string="Disable POS Invoicing"
+                         help="Prevent users from creating invoices from the POS frontend.">
+                    <field name="pos_disable_pos_invoicing"/>
+                </setting>
             </xpath>
         </field>
     </record>

@@ -10,3 +10,8 @@ class PosConfig(models.Model):
         string="Invoice Auto Print",
         help="Enable this option to automatically print the invoice.",
     )
+    disable_pos_invoicing = fields.Boolean(
+        string="Disable POS Invoicing",
+        default=True,
+        help="Prevent invoice creation from the POS frontend."
+    )
