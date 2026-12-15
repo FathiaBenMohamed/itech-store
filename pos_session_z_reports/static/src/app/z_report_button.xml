@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_session_z_reports.ZReportReceipt">
+        <div class="pos-receipt">
+            <div class="pos-receipt-center-align">
+                <div style="font-size:150%;font-weight:bold;">Z REPORT</div>
+                <div t-out="props.data.company_name"/>
+                <div t-out="props.data.pos_name"/>
+                <div t-out="props.data.session_name"/>
+            </div>
+
+            <div class="pos-receipt-order-data">
+                <div>Cashier <span class="pos-receipt-right-align" t-out="props.data.cashier"/></div>
+                <div>Opened <span class="pos-receipt-right-align" t-out="props.data.opened_at"/></div>
+                <div>Printed <span class="pos-receipt-right-align" t-out="props.data.printed_at"/></div>
+            </div>
+
+            <div class="pos-receipt-center-align" style="font-weight:bold;margin-top:8px;">SALES SUMMARY</div>
+            <div>Gross Sales <span class="pos-receipt-right-align" t-out="formatAmount(props.data.summary.gross_sales)"/></div>
+            <div>Discount <span class="pos-receipt-right-align" t-out="formatAmount(props.data.summary.discount)"/></div>
+            <div>Net Sales <span class="pos-receipt-right-align" t-out="formatAmount(props.data.summary.net_untaxed)"/></div>
+            <div>Tax <span class="pos-receipt-right-align" t-out="formatAmount(props.data.summary.tax)"/></div>
+            <div style="font-weight:bold;">TOTAL SALES <span class="pos-receipt-right-align" t-out="formatAmount(props.data.summary.total_sales)"/></div>
+            <div>Refunds <span class="pos-receipt-right-align" t-out="formatAmount(props.data.summary.refunds)"/></div>
+
+            <t t-if="props.data.cash.has_control">
+                <div class="pos-receipt-center-align" style="font-weight:bold;margin-top:8px;">CASH RECONCILIATION</div>
+                <div>Opening Cash <span class="pos-receipt-right-align" t-out="formatAmount(props.data.cash.opening)"/></div>
+                <div>Cash Payments <span class="pos-receipt-right-align" t-out="formatAmount(props.data.cash.cash_sales)"/></div>
+                <div>Total Cash<span class="pos-receipt-right-align" t-out="formatAmount(props.data.cash.expected)"/></div>
+            </t>
+
+            <div class="pos-receipt-center-align" style="font-weight:bold;margin-top:8px;">PAYMENTS</div>
+            <div t-foreach="props.data.payments" t-as="payment" t-key="payment_index">
+                <span t-out="payment.name"/>
+                <span class="pos-receipt-right-align" t-out="formatAmount(payment.amount)"/>
+            </div>
+            <div t-if="!props.data.payments.length" class="pos-receipt-center-align">No payments</div>
+
+            <div class="pos-receipt-center-align" style="font-weight:bold;margin-top:8px;">CATEGORY SALES</div>
+            <div t-foreach="props.data.categories" t-as="category" t-key="category_index">
+                <span t-out="category.name"/>
+                <span class="pos-receipt-right-align" t-out="formatAmount(category.total)"/>
+            </div>
+
+            <div class="pos-receipt-center-align" style="font-weight:bold;margin-top:8px;">TAX SUMMARY</div>
+            <div t-foreach="props.data.taxes" t-as="tax" t-key="tax_index">
+                <span t-out="tax.name"/>
+                <span class="pos-receipt-right-align" t-out="formatAmount(tax.tax)"/>
+            </div>
+
+            <div class="pos-receipt-center-align" style="font-weight:bold;margin-top:8px;">ORDER SUMMARY</div>
+            <div>Orders <span class="pos-receipt-right-align" t-out="props.data.order_summary.orders"/></div>
+            <div>Sales Orders <span class="pos-receipt-right-align" t-out="props.data.order_summary.sales_orders"/></div>
+            <div>Refund Orders <span class="pos-receipt-right-align" t-out="props.data.order_summary.refund_orders"/></div>
+            <div>Customers <span class="pos-receipt-right-align" t-out="props.data.order_summary.customers"/></div>
+            <div>Average Order <span class="pos-receipt-right-align" t-out="formatAmount(props.data.order_summary.average_order)"/></div>
+
+            <div class="pos-receipt-center-align" style="margin-top:12px;">
+                Printed by <span t-out="props.data.printed_by"/>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="pos_session_z_reports.ControlButtons"
+       t-inherit="point_of_sale.ControlButtons"
+       t-inherit-mode="extension">
+        <!-- Desktop: always visible beside the standard More button. -->
+        <xpath expr="//button[contains(@class, 'more-btn')]" position="before">
+            <button class="btn btn-secondary btn-lg lh-lg"
+                    t-if="!props.showRemainingButtons and !this.pos.isSmallProductScreen"
+                    t-on-click="printZReport">
+                <i class="fa fa-file-text-o me-1"/> Z Report
+            </button>
+        </xpath>
+        <!-- Small screens / Actions dialog. -->
+        <xpath expr="//div[contains(@class, 'control-buttons-modal')]" position="inside">
+            <button t-att-class="buttonClass" t-on-click="printZReport">
+                <i class="fa fa-file-text-o me-1"/> Z Report
+            </button>
+        </xpath>
+    </t>
+</templates>

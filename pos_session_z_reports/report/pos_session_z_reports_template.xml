@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<template id="report_pos_session_z">
+    <t t-call="web.html_container">
+        <t t-foreach="reports" t-as="report_pair">
+            <t t-set="o" t-value="report_pair[0]"/>
+            <t t-set="r" t-value="report_pair[1]"/>
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2 class="text-center mb-1">POS SESSION Z REPORT</h2>
+                    <h4 class="text-center text-muted mb-4"><span t-field="o.name"/></h4>
+
+                    <table class="table table-sm table-borderless mb-3">
+                        <tbody>
+                            <tr><td><strong>Point of Sale</strong></td><td><span t-field="o.config_id"/></td><td><strong>Status</strong></td><td><span t-field="o.state"/></td></tr>
+                            <tr><td><strong>Cashier</strong></td><td><span t-field="o.user_id"/></td><td><strong>Currency</strong></td><td><span t-field="o.currency_id"/></td></tr>
+                            <tr><td><strong>Opened</strong></td><td><span t-field="o.start_at"/></td><td><strong>Closed</strong></td><td><span t-if="o.stop_at" t-field="o.stop_at"/><span t-else="">Not Closed</span></td></tr>
+                            <tr><td><strong>Printed By</strong></td><td><span t-out="r['printed_by'].display_name"/></td><td><strong>Printed At</strong></td><td><span t-out="r['printed_at']" t-options="{'widget': 'datetime'}"/></td></tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Sales Summary</h4>
+                    <table class="table table-sm table-striped">
+                        <tbody>
+                            <tr><td>Gross Sales Before Discount (Tax Excl.)</td><td class="text-end"><span t-out="r['summary']['gross_sales']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td></tr>
+                            <tr><td>Discount</td><td class="text-end"><span t-out="r['summary']['discount']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td></tr>
+                            <tr><td>Net Sales (Tax Excl., Refunds Included)</td><td class="text-end"><span t-out="r['summary']['net_untaxed']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td></tr>
+                            <tr><td>Tax</td><td class="text-end"><span t-out="r['summary']['tax']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td></tr>
+                            <tr class="fw-bold"><td>Total Sales (Refunds Included)</td><td class="text-end"><span t-out="r['summary']['total_sales']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td></tr>
+                            <tr><td>Refund Value</td><td class="text-end"><span t-out="r['summary']['refunds']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td></tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Cash Reconciliation</h4>
+                    <t t-if="r['cash']['has_control']">
+                        <table class="table table-sm table-striped">
+                            <tbody>
+                                <tr><td>Opening Cash</td><td class="text-end"><span t-out="r['cash']['opening']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td></tr>
+                                <tr><td>Cash Payments</td><td class="text-end"><span t-out="r['cash']['cash_sales']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td></tr>
+                                <tr class="fw-bold"><td>Theoretical Closing Balance</td><td class="text-end"><span t-out="r['cash']['expected']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td></tr>
+                                <tr><td>Counted Closing Balance</td><td class="text-end"><span t-out="r['cash']['counted']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td></tr>
+                                <tr class="fw-bold"><td>Difference</td><td class="text-end"><span t-out="r['cash']['difference']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td></tr>
+                            </tbody>
+                        </table>
+                    </t>
+                    <p t-else="" class="text-muted">Cash control is not used by this POS session.</p>
+
+                    <h4>Payment Summary</h4>
+                    <table class="table table-sm table-striped">
+                        <thead><tr><th>Payment Method</th><th class="text-end">Transactions</th><th class="text-end">Amount</th></tr></thead>
+                        <tbody>
+                            <tr t-foreach="r['payments']" t-as="row">
+                                <td><span t-out="row['name']"/></td><td class="text-end"><span t-out="row['count']"/></td><td class="text-end"><span t-out="row['amount']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <h4>Category Sales</h4>
+                    <table class="table table-sm table-striped">
+                        <thead><tr><th>Category</th><th class="text-end">Qty</th><th class="text-end">Gross</th><th class="text-end">Discount</th><th class="text-end">Tax</th><th class="text-end">Total</th></tr></thead>
+                        <tbody><tr t-foreach="r['categories']" t-as="row"><td><span t-out="row['name']"/></td><td class="text-end"><span t-out="row['qty']"/></td><td class="text-end"><span t-out="row['gross']" t-options="{'widget':'monetary','display_currency':o.currency_id}"/></td><td class="text-end"><span t-out="row['discount']" t-options="{'widget':'monetary','display_currency':o.currency_id}"/></td><td class="text-end"><span t-out="row['tax']" t-options="{'widget':'monetary','display_currency':o.currency_id}"/></td><td class="text-end"><span t-out="row['total']" t-options="{'widget':'monetary','display_currency':o.currency_id}"/></td></tr></tbody>
+                    </table>
+
+                    <h4>Product Sales</h4>
+                    <table class="table table-sm table-striped">
+                        <thead><tr><th>Product</th><th class="text-end">Qty</th><th class="text-end">Gross</th><th class="text-end">Discount</th><th class="text-end">Tax</th><th class="text-end">Total</th></tr></thead>
+                        <tbody><tr t-foreach="r['products']" t-as="row"><td><span t-out="row['name']"/></td><td class="text-end"><span t-out="row['qty']"/></td><td class="text-end"><span t-out="row['gross']" t-options="{'widget':'monetary','display_currency':o.currency_id}"/></td><td class="text-end"><span t-out="row['discount']" t-options="{'widget':'monetary','display_currency':o.currency_id}"/></td><td class="text-end"><span t-out="row['tax']" t-options="{'widget':'monetary','display_currency':o.currency_id}"/></td><td class="text-end"><span t-out="row['total']" t-options="{'widget':'monetary','display_currency':o.currency_id}"/></td></tr></tbody>
+                    </table>
+
+                    <h4>Tax Summary</h4>
+                    <table class="table table-sm table-striped"><thead><tr><th>Tax</th><th class="text-end">Base</th><th class="text-end">Tax Amount</th></tr></thead><tbody><tr t-foreach="r['taxes']" t-as="row"><td><span t-out="row['name']"/></td><td class="text-end"><span t-out="row['base']" t-options="{'widget':'monetary','display_currency':o.currency_id}"/></td><td class="text-end"><span t-out="row['tax']" t-options="{'widget':'monetary','display_currency':o.currency_id}"/></td></tr></tbody></table>
+
+                    <h4>Pricelist Sales</h4>
+                    <table class="table table-sm table-striped"><thead><tr><th>Pricelist</th><th class="text-end">Orders</th><th class="text-end">Amount</th></tr></thead><tbody><tr t-foreach="r['pricelists']" t-as="row"><td><span t-out="row['name']"/></td><td class="text-end"><span t-out="row['orders']"/></td><td class="text-end"><span t-out="row['amount']" t-options="{'widget':'monetary','display_currency':o.currency_id}"/></td></tr></tbody></table>
+
+                    <h4>Order Summary</h4>
+                    <table class="table table-sm table-striped"><tbody>
+                        <tr><td>Orders</td><td class="text-end"><span t-out="r['order_summary']['orders']"/></td></tr>
+                        <tr><td>Sales Orders</td><td class="text-end"><span t-out="r['order_summary']['sales_orders']"/></td></tr>
+                        <tr><td>Refund Orders</td><td class="text-end"><span t-out="r['order_summary']['refund_orders']"/></td></tr>
+                        <tr><td>Order Lines</td><td class="text-end"><span t-out="r['order_summary']['lines']"/></td></tr>
+                        <tr><td>Customers</td><td class="text-end"><span t-out="r['order_summary']['customers']"/></td></tr>
+                        <tr><td>Average Sales Order</td><td class="text-end"><span t-out="r['order_summary']['average_order']" t-options="{'widget':'monetary','display_currency':o.currency_id}"/></td></tr>
+                    </tbody></table>
+
+                    <h4>Order Details</h4>
+                    <table class="table table-sm table-striped"><thead><tr><th>Order</th><th>Date</th><th>Customer</th><th>Cashier</th><th class="text-end">Total</th><th>Status</th></tr></thead><tbody><tr t-foreach="r['orders']" t-as="row"><td><span t-out="row['name']"/></td><td><span t-out="row['date']" t-options="{'widget':'datetime'}"/></td><td><span t-out="row['customer']"/></td><td><span t-out="row['cashier']"/></td><td class="text-end"><span t-out="row['total']" t-options="{'widget':'monetary','display_currency':o.currency_id}"/></td><td><span t-out="row['state']"/></td></tr></tbody></table>
+                </div>
+            </t>
+        </t>
+    </t>
+</template>
+</odoo>

@@ -1,0 +1,496 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pos_session_z_reports
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 10:56+0000\n"
+"PO-Revision-Date: 2026-12-15 10:56+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: pos_session_z_reports
+#: model:ir.actions.report,print_report_name:pos_session_z_reports.action_report_pos_session_z
+msgid "'Z Report - %s' % (object.name)"
+msgstr "'Rapport Z - %s' % (object.name)"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "<strong>Cashier</strong>"
+msgstr "<strong>Caissier</strong>"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "<strong>Closed</strong>"
+msgstr "<strong>Fermée</strong>"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "<strong>Currency</strong>"
+msgstr "<strong>Devise</strong>"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "<strong>Opened</strong>"
+msgstr "<strong>Ouverte</strong>"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "<strong>Point of Sale</strong>"
+msgstr "<strong>Point de vente</strong>"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "<strong>Printed At</strong>"
+msgstr "<strong>Imprimé le</strong>"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "<strong>Printed By</strong>"
+msgstr "<strong>Imprimé par</strong>"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "<strong>Status</strong>"
+msgstr "<strong>Statut</strong>"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Amount"
+msgstr "Montant"
+
+#. module: pos_session_z_reports
+#. odoo-javascript
+#: code:addons/pos_session_z_reports/static/src/app/z_report_button.xml:0
+msgid "Average Order"
+msgstr "Commande moyenne"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Average Sales Order"
+msgstr "Commande client moyenne"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Base"
+msgstr ""
+
+#. module: pos_session_z_reports
+#. odoo-javascript
+#: code:addons/pos_session_z_reports/static/src/app/z_report_button.xml:0
+msgid "CASH RECONCILIATION"
+msgstr "Rapprochement de caisse"
+
+#. module: pos_session_z_reports
+#. odoo-javascript
+#: code:addons/pos_session_z_reports/static/src/app/z_report_button.xml:0
+msgid "CATEGORY SALES"
+msgstr "Ventes par catégorie"
+
+#. module: pos_session_z_reports
+#. odoo-javascript
+#: code:addons/pos_session_z_reports/static/src/app/z_report_button.xml:0
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Cash Payments"
+msgstr "Paiements en espèces"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Cash Reconciliation"
+msgstr "Rapprochement de caisse"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Cash control is not used by this POS session."
+msgstr "Le contrôle de caisse n'est pas utilisé pour cette session de point de vente."
+
+#. module: pos_session_z_reports
+#. odoo-javascript
+#: code:addons/pos_session_z_reports/static/src/app/z_report_button.xml:0
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Cashier"
+msgstr "Caissier"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Category"
+msgstr "Catégorie"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Category Sales"
+msgstr "Ventes par catégorie"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Counted Closing Balance"
+msgstr "Solde de clôture compté"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Customer"
+msgstr "Client"
+
+#. module: pos_session_z_reports
+#. odoo-javascript
+#: code:addons/pos_session_z_reports/static/src/app/z_report_button.xml:0
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Customers"
+msgstr "Clients"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Date"
+msgstr "Date"
+
+#. module: pos_session_z_reports
+#. odoo-python
+#: code:addons/pos_session_z_reports/models/pos_session.py:0
+msgid "Default Pricelist"
+msgstr "Liste de prix par défaut"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Difference"
+msgstr "Écart"
+
+#. module: pos_session_z_reports
+#. odoo-javascript
+#: code:addons/pos_session_z_reports/static/src/app/z_report_button.xml:0
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Discount"
+msgstr "Remise"
+
+#. module: pos_session_z_reports
+#: model:ir.model.fields,field_description:pos_session_z_reports.field_pos_session__display_name
+#: model:ir.model.fields,field_description:pos_session_z_reports.field_report_pos_session_z_reports_report_pos_session_z__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Gross"
+msgstr "Brut"
+
+#. module: pos_session_z_reports
+#. odoo-javascript
+#: code:addons/pos_session_z_reports/static/src/app/z_report_button.xml:0
+msgid "Gross Sales"
+msgstr "Ventes brutes"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Gross Sales Before Discount (Tax Excl.)"
+msgstr "Ventes brutes avant remise (HT)"
+
+#. module: pos_session_z_reports
+#: model:ir.model.fields,field_description:pos_session_z_reports.field_pos_session__id
+#: model:ir.model.fields,field_description:pos_session_z_reports.field_report_pos_session_z_reports_report_pos_session_z__id
+msgid "ID"
+msgstr ""
+
+#. module: pos_session_z_reports
+#. odoo-javascript
+#: code:addons/pos_session_z_reports/static/src/app/z_report_button.xml:0
+msgid "Net Sales"
+msgstr "Ventes nettes"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Net Sales (Tax Excl., Refunds Included)"
+msgstr "Ventes nettes (HT, remboursements inclus)"
+
+#. module: pos_session_z_reports
+#. odoo-javascript
+#: code:addons/pos_session_z_reports/static/src/app/z_report_button.js:0
+msgid "No active POS session was found."
+msgstr "Aucune session de point de vente active n'a été trouvée."
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "No manual cash movements"
+msgstr "Aucun mouvement de caisse manuel"
+
+#. module: pos_session_z_reports
+#. odoo-javascript
+#: code:addons/pos_session_z_reports/static/src/app/z_report_button.xml:0
+msgid "No payments"
+msgstr "Aucun paiement"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Not Closed"
+msgstr "Non clôturée"
+
+#. module: pos_session_z_reports
+#. odoo-javascript
+#: code:addons/pos_session_z_reports/static/src/app/z_report_button.xml:0
+msgid "ORDER SUMMARY"
+msgstr "RÉCAPITULATIF DES COMMANDES"
+
+#. module: pos_session_z_reports
+#. odoo-javascript
+#: code:addons/pos_session_z_reports/static/src/app/z_report_button.xml:0
+msgid "Opened"
+msgstr "Ouverte"
+
+#. module: pos_session_z_reports
+#. odoo-javascript
+#: code:addons/pos_session_z_reports/static/src/app/z_report_button.xml:0
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Opening Cash"
+msgstr "Fond de caisse initial"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Order"
+msgstr "Ordre"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Order Details"
+msgstr "Détails de la commande"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Order Lines"
+msgstr "Lignes de commande"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Order Summary"
+msgstr "Récapitulatif des commandes"
+
+#. module: pos_session_z_reports
+#. odoo-javascript
+#: code:addons/pos_session_z_reports/static/src/app/z_report_button.xml:0
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Orders"
+msgstr "Commandes"
+
+#. module: pos_session_z_reports
+#. odoo-javascript
+#: code:addons/pos_session_z_reports/static/src/app/z_report_button.xml:0
+msgid "PAYMENTS"
+msgstr "PAIEMENTS"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "POS SESSION Z REPORT"
+msgstr "RAPPORT Z DE LA SESSION DE CAISSE"
+
+#. module: pos_session_z_reports
+#: model:ir.actions.report,name:pos_session_z_reports.action_report_pos_session_z
+#: model:ir.model,name:pos_session_z_reports.model_report_pos_session_z_reports_report_pos_session_z
+msgid "POS Session Z Report"
+msgstr "Rapport Z de la session de caisse"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Payment Method"
+msgstr "Mode de paiement"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Payment Summary"
+msgstr "Récapitulatif des paiements"
+
+#. module: pos_session_z_reports
+#: model:ir.model,name:pos_session_z_reports.model_pos_session
+msgid "Point of Sale Session"
+msgstr "Session du point de vente"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Pricelist"
+msgstr "Liste de prix"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Pricelist Sales"
+msgstr "Ventes par liste de prix"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.view_pos_session_form_z_report
+msgid "Print Z Report"
+msgstr "Imprimer le rapport Z"
+
+#. module: pos_session_z_reports
+#. odoo-javascript
+#: code:addons/pos_session_z_reports/static/src/app/z_report_button.xml:0
+msgid "Printed"
+msgstr "Imprimé"
+
+#. module: pos_session_z_reports
+#. odoo-javascript
+#: code:addons/pos_session_z_reports/static/src/app/z_report_button.xml:0
+msgid "Printed by"
+msgstr "Imprimé par"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Product"
+msgstr "Produit"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Product Sales"
+msgstr "Ventes par produit"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Qty"
+msgstr "Qty"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Reason"
+msgstr "Raison"
+
+#. module: pos_session_z_reports
+#. odoo-javascript
+#: code:addons/pos_session_z_reports/static/src/app/z_report_button.xml:0
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Refund Orders"
+msgstr "Commandes remboursées"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Refund Value"
+msgstr "Montant des remboursements"
+
+#. module: pos_session_z_reports
+#. odoo-javascript
+#: code:addons/pos_session_z_reports/static/src/app/z_report_button.xml:0
+msgid "Refunds"
+msgstr "Remboursements"
+
+#. module: pos_session_z_reports
+#. odoo-javascript
+#: code:addons/pos_session_z_reports/static/src/app/z_report_button.xml:0
+msgid "SALES SUMMARY"
+msgstr "RÉCAPITULATIF DES VENTES"
+
+#. module: pos_session_z_reports
+#. odoo-javascript
+#: code:addons/pos_session_z_reports/static/src/app/z_report_button.xml:0
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Sales Orders"
+msgstr "Commandes clients"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Sales Summary"
+msgstr "Récapitulatif des ventes"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Status"
+msgstr "Statut"
+
+#. module: pos_session_z_reports
+#. odoo-javascript
+#: code:addons/pos_session_z_reports/static/src/app/z_report_button.xml:0
+msgid "TAX SUMMARY"
+msgstr "RÉCAPITULATIF DES TAXES"
+
+#. module: pos_session_z_reports
+#. odoo-javascript
+#: code:addons/pos_session_z_reports/static/src/app/z_report_button.xml:0
+msgid "TOTAL SALES"
+msgstr "TOTAL DES VENTES"
+
+#. module: pos_session_z_reports
+#. odoo-javascript
+#: code:addons/pos_session_z_reports/static/src/app/z_report_button.xml:0
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Tax"
+msgstr "Taxe"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Tax Amount"
+msgstr "Montant de la taxe"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Tax Summary"
+msgstr "Récapitulatif des taxes"
+
+#. module: pos_session_z_reports
+#. odoo-javascript
+#: code:addons/pos_session_z_reports/static/src/app/z_report_button.js:0
+msgid "The Z Report could not be printed."
+msgstr "Le rapport Z n'a pas pu être imprimé."
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Theoretical Closing Balance"
+msgstr "Solde théorique de clôture"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Total"
+msgstr "Total"
+
+#. module: pos_session_z_reports
+#. odoo-javascript
+#: code:addons/pos_session_z_reports/static/src/app/z_report_button.xml:0
+msgid "Total Cash"
+msgstr "Total des espèces"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Total Sales (Refunds Included)"
+msgstr "Total des ventes (remboursements inclus)"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Transactions"
+msgstr "Transactions"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "Type"
+msgstr "Type"
+
+#. module: pos_session_z_reports
+#. odoo-python
+#: code:addons/pos_session_z_reports/models/pos_session.py:0
+msgid "Uncategorized"
+msgstr "Non catégorisé"
+
+#. module: pos_session_z_reports
+#: model_terms:ir.ui.view,arch_db:pos_session_z_reports.report_pos_session_z
+msgid "User"
+msgstr "Utilisateur"
+
+#. module: pos_session_z_reports
+#. odoo-python
+#: code:addons/pos_session_z_reports/models/pos_session.py:0
+msgid "You do not have access to POS Z reports."
+msgstr "Vous n'avez pas accès aux rapports Z du point de vente."
+
+#. module: pos_session_z_reports
+#. odoo-javascript
+#: code:addons/pos_session_z_reports/static/src/app/z_report_button.xml:0
+msgid "Z REPORT"
+msgstr "RAPPORT Z"
+
+#. module: pos_session_z_reports
+#. odoo-javascript
+#: code:addons/pos_session_z_reports/static/src/app/z_report_button.xml:0
+msgid "Z Report"
+msgstr "Rapport Z"
+
+#. module: pos_session_z_reports
+#. odoo-javascript
+#: code:addons/pos_session_z_reports/static/src/app/z_report_button.js:0
+msgid "Z Report sent to the receipt printer."
+msgstr "Le rapport Z a été envoyé à l'imprimante de tickets."
