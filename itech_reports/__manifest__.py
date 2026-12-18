@@ -2,7 +2,7 @@
 
 {
     "name": "Itech custom reports",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Extra tools",
     "summary": """""",
     "description": """

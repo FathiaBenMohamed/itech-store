@@ -5,18 +5,40 @@
             <t t-set="o" t-value="o.with_context(lang=lang)"/>
             <div class="page">
                 <div class="row">
-                    <div class="col-5"
-                         style="border: 1px solid; padding: 10px; margin-bottom: 10px;">
-                        <strong t-if="o.move_type == 'out_invoice' or o.move_type == 'in_invoice'">FACTURE
-                            N°:
-                        </strong>
-                        <strong t-elif="o.move_type == 'out_refund' or o.move_type == 'in_refund'">Avoir N°:
-                        </strong>
-                        <span t-field="o.name"/>
-                        <br/>
-                        <strong>Date:</strong>
-                        <span t-field="o.invoice_date"/>
-                        <br/>
+                    <div class="col-5">
+                        <table style="width: 100%; border-collapse: collapse;
+                          margin-bottom: 4px;">
+                            <tr>
+                                <td style="width: 27%; border: 1px solid black; vertical-align: middle; padding: 5px;">
+                                    <strong t-if="o.move_type in ('out_invoice', 'in_invoice')">
+                                        Facture N°:
+                                    </strong>
+                                    <strong t-elif="o.move_type in ('out_refund', 'in_refund')">
+                                        Avoir N°:
+                                    </strong>
+                                </td>
+                                <td style="width: 73%; border: 1px solid black;
+                               text-align: center; padding: 5px;
+                               font-size: 20px; vertical-align: middle;">
+                                    <strong t-field="o.name"/>
+                                </td>
+                            </tr>
+                        </table>
+                        <!-- Date -->
+                        <table style="width: 25%; border-collapse: collapse;">
+                            <tr>
+                                <td style="border: 1px solid black;
+                               text-align: center; padding: 5px;">
+                                    <strong>Date</strong>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="border: 1px solid black;
+                               text-align: center; padding: 5px;">
+                                    <span t-field="o.invoice_date"/>
+                                </td>
+                            </tr>
+                        </table>
                     </div>
                     <div class="col-1"/>
                     <div class="col-6"
@@ -47,7 +69,6 @@
                             <th>Réf.</th>
                             <th>Libellé</th>
                             <th>Qté</th>
-                            <th>U</th>
                             <th>PU TTC</th>
                             <th>Rem.%</th>
                             <th>PU HT net</th>
@@ -72,14 +93,11 @@
                                                   t-field="line.product_id.default_code"/>
                                         </td>
                                         <td name="account_invoice_line_name">
-                                            <span t-if="line.product_id.name" class="text-start text-nowrap"
+                                            <span t-if="line.product_id.name" class="text-start"
                                                   t-field="line.product_id.name"/>
                                         </td>
                                         <td name="td_quantity">
                                             <span t-field="line.quantity" class="text-nowrap"/>
-                                        </td>
-                                        <td name="td_unit">
-                                            <span t-field="line.product_uom_id"/>
                                         </td>
                                         <td name="td_price_unit">
                                             <span class="text-nowrap" t-field="line.price_unit"/>
@@ -214,10 +232,14 @@
                                     </td>
                                 </tr>
                                 <tr class="o_total">
-                                    <th>TOTAL Net à payer</th>
+                                    <th>
+                                        <strong>TOTAL Net à payer</strong>
+                                    </th>
                                     <td class="text-end">
-                                        <span t-field="o.amount_total"
-                                              t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                        <strong>
+                                            <span t-field="o.amount_total"
+                                                  t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                        </strong>
                                     </td>
                                 </tr>
                             </tbody>
