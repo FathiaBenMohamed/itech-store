@@ -94,7 +94,7 @@ class PosOrder(models.Model):
     def action_view_original_orders(self):
         return {
             "name": _("Original Order"),
-            "view_mode": "form",
+            "view_mode": "list,form",
             "res_model": "pos.order",
             "type": "ir.actions.act_window",
             "domain": [("id", "in", self.mapped("lines.settled_order_id").ids)],
