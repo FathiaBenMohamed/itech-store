@@ -68,6 +68,7 @@ patch(PartnerLine.prototype, {
                 ["commercial_partner_id", "=", commercialPartnerId],
                 ["pos_amount_unsettled", "!=", 0],
                 ["id", "not in", settleInvoiceLinesIds],
+                ["state", "!=", "cancel"],
             ],
             onSelected: async (invoiceIds) => {
                 this.pos.onClickSettleInvoices(invoiceIds, partnerId, commercialPartnerId);
